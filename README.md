@@ -12,6 +12,7 @@ This guide is for **Ubuntu 22.04 and newer**.
 |------|---------|
 | Python | 3.12 or newer (developed on 3.14) |
 | Django | 6.1.4 |
+| Django REST Framework | 3.18.3 |
 | Database | SQLite (built into Python, nothing to install) |
 
 ## Project structure
@@ -121,24 +122,28 @@ When it is active, the terminal prompt starts with `(venv)`.
 
 Activate it again **every time you open a new terminal** to work on the project. To leave it, run `deactivate`.
 
-### Step 6: Install Django
+### Step 6: Install Django and Django REST Framework
 
 With the virtual environment active:
 
 ```bash
 pip install --upgrade pip
 pip install Django==6.1.4
+pip install djangorestframework==3.18.3
 ```
 
 pip also installs Django's dependencies (`asgiref` and `sqlparse`).
 
-Check that Django is installed:
+Check that both are installed:
 
 ```bash
 python -m django --version
+pip show djangorestframework
 ```
 
-It should print `6.1.4`.
+The first command should print `6.1.4`. The second should show `Version: 3.18.3`.
+
+> Django REST Framework is already added to `INSTALLED_APPS` in `watchmate/settings.py` as `'rest_framework'`, so there is nothing to change in the settings.
 
 ### Step 7: Create the database
 
