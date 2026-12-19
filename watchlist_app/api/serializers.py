@@ -2,10 +2,16 @@ from rest_framework import serializers
 
 from watchlist_app.models import Movie
 
+def name_length(value):
+    if len(value) < 2:
+        raise serializers.ValidationError("Name is too short")
+    else:
+        return value
+
 class MovieSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
-    name = serializers.CharField()
-    description = serializers.CharField()
+    name = serializers.CharField(max_length=50, validators=[name_length])
+    description = serializers.CharField(max_length=200)
     active = serializers.BooleanField()
     
     def create(self, validated_data):
@@ -18,5 +24,19 @@ class MovieSerializer(serializers.Serializer):
         instance.save()
         return instance
     
+    # Object level validation
+    def validate(self, data):
+        name = data.get('name', getattr(self.instance, 'name', None))
+        description = data.get('description', getattr(self.instance, 'description', None))
+        if name is not None and name == description:
+            raise serializers.ValidationError("Name and description should not be the same")
+        return data
+
+    # Field level validation for name field
+    # def validate_name(self, value):
+    #     if len(value) < 2: 
+    #         raise serializers.ValidationError("Name is too short")
+    #     else:
+    #         return value
     
         
