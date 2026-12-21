@@ -7,6 +7,8 @@ class MovieSerializer(serializers.ModelSerializer):
     class Meta:
         model = Movie
         fields = "__all__"
+       # fields = ['id', 'name', 'description']
+       # exclude = ['active']
     
     def validate(self, data):
         if data['name'] == data['description']:
