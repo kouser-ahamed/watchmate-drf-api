@@ -1,6 +1,6 @@
 from django.urls import path, include
 # from watchlist_app.api.views import movie_details, movie_list
-from watchlist_app.api.views import MovieListAV, MovieDetailAV
+from watchlist_app.api.views import StreamPlatformAV, WatchListAV, WatchListDetailAV
 
 # urlpatterns = [
 #     path('list/', movie_list, name='movie_list'),
@@ -8,8 +8,9 @@ from watchlist_app.api.views import MovieListAV, MovieDetailAV
 # ]
 
 urlpatterns = [
-    path('list/', MovieListAV.as_view(), name='movie_list'),
-    path('<int:pk>/', MovieDetailAV.as_view(), name='movie_details')
+    path('list/', WatchListAV.as_view(), name='watchlist_list'),
+    path('<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
+    path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms')
 ]
 
 
