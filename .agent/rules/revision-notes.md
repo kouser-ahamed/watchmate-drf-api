@@ -1,0 +1,1 @@
+Follow the instructions in `AGENTS.md` at the project root. Before every commit that finishes a topic, add the topic to `agent.md` in the same format as the existing sections, and include `agent.md` in the commit.
