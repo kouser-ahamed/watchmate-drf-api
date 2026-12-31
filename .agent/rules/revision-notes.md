@@ -1,1 +1,2 @@
 Follow the instructions in `AGENTS.md` at the project root. Before every commit that finishes a topic, add the topic to `agent.md` in the same format as the existing sections, and include `agent.md` in the commit.
+Also, before every commit or push, add a line-by-line lesson for the change in `docs/lessons/` and update `docs/README.md`, as described in `AGENTS.md`. Include both in the commit. Follow the "Lesson quality" section there, so that each new lesson is as clear and detailed as the existing ones.
