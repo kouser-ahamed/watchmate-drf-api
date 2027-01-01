@@ -500,7 +500,7 @@ path('watch/', include('watchlist_app.api.urls')),
 # watchlist_app/api/urls.py
 urlpatterns = [
     path('list/', WatchListAV.as_view(), name='watchlist_list'),
-    path('<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
+    path('list/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
     path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms'),
     path('stream-platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream_platform_details'),
 ]
@@ -509,7 +509,7 @@ urlpatterns = [
 | URL | View | Methods |
 |-----|------|---------|
 | `/watch/list/` | `WatchListAV` | GET, POST |
-| `/watch/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
+| `/watch/list/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
 | `/watch/stream-platforms/` | `StreamPlatformAV` | GET, POST |
 | `/watch/stream-platforms/<id>/` | `StreamPlatformDetailAV` | GET, PUT, DELETE |
 
@@ -547,9 +547,67 @@ git push -u origin main
 
 ---
 
+## 19. Nested serializers
+
+**Key idea:** a nested serializer puts one serializer inside another, so related objects appear directly in the JSON response instead of only their IDs.
+
+```python
+class WatchListSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = WatchList
+        fields = "__all__"
+
+
+class StreamPlatformSerializer(serializers.ModelSerializer):
+    watchlist = WatchListSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = StreamPlatform
+        fields = "__all__"
+```
+
+**Remember:**
+- The field name (`watchlist`) must match the `related_name` on the `ForeignKey` in `WatchList`.
+- `many=True` is required because one `StreamPlatform` has many `WatchList` items.
+- `read_only=True` includes the nested list in GET responses without requiring it when creating or updating a platform via POST or PUT.
+- Define `WatchListSerializer` above `StreamPlatformSerializer` in `serializers.py` so Python can reference it.
+
+---
+
+## 20. Serializer relations
+
+**Key idea:** instead of nesting the entire related object, DRF relation fields let you show only a string, an ID, or a link for each related item.
+
+```python
+class StreamPlatformSerializer(serializers.ModelSerializer):
+    watchlist = WatchListSerializer(many=True, read_only=True)
+    # watchlist = serializers.StringRelatedField(many=True)
+    # watchlist = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+    # watchlist = serializers.HyperlinkedRelatedField(many=True, read_only=True, view_name='watchlist_details')
+```
+
+| Field | Output for each item | Extra requirement |
+|-------|----------------------|-------------------|
+| `StringRelatedField` | `__str__` text (e.g. `"Dark"`) | Read-only |
+| `PrimaryKeyRelatedField` | Primary key ID (e.g. `1`) | `read_only=True` or `queryset=...` |
+| `HyperlinkedRelatedField` | Full detail URL (e.g. `http://.../watch/list/1/`) | `view_name` + `context={'request': request}` in the view |
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `ImproperlyConfigured: Could not resolve URL for hyperlinked relationship` | Wrong `view_name` (for example `'movie-detail'`) | Match the `name=` in `urls.py` (`'watchlist_details'`) |
+| `AssertionError: HyperlinkedRelatedField requires the request in the serializer context` | Missing `context={'request': request}` in the view | Pass `context={'request': request}` to the serializer |
+
+**Remember:**
+- Pass `many=True` when the relation is one-to-many.
+- `HyperlinkedRelatedField` needs `context={'request': request}` in every view that serializes it, so DRF can build the full URL.
+
+---
+
 ## Next topics in the course
 
-- Nested serializers (show the platform's watchlist items inside the platform)
 - Generic views and mixins
 - ViewSets and routers
 - Authentication: Basic, Token, JWT
