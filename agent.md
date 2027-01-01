@@ -682,6 +682,18 @@ class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.Generi
         serializer.save(watchlist=watchlist)
 ```
 
+Concrete generic views combine `GenericAPIView` and the mixins into a single class, so you don't even have to write `get()`, `post()`, `put()`, or `delete()`:
+
+```python
+class ReviewList(generics.ListCreateAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+class ReviewDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+```
+
 **Common errors:**
 
 | Error | Cause | Fix |

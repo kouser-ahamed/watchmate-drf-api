@@ -147,4 +147,4 @@ Because `queryset` is evaluated as a static attribute, whereas `get_queryset(sel
 
 ---
 
-[Previous: Lesson 27](27-review-detail-with-retrieve-mixin.md) | [All lessons](../README.md)
+[Previous: Lesson 27](27-review-detail-with-retrieve-mixin.md) | [All lessons](../README.md) | [Next: Lesson 29](29-concrete-generic-views.md)
