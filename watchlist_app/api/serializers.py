@@ -1,9 +1,21 @@
 from rest_framework import serializers
 
-from watchlist_app.models import WatchList, StreamPlatform
+from watchlist_app.models import WatchList, StreamPlatform, Review
+
+class ReviewSerializer(serializers.ModelSerializer):
+    review_user = serializers.StringRelatedField(read_only=True)
+    
+    class Meta:
+        model = Review
+        exclude = ('watchlist',)
+        
+        # fields = "__all__"
+        # fields = ['id', 'review_user', 'rating', 'description', 'active']
+        # read_only_fields = ['review_user']
 
 class WatchListSerializer(serializers.ModelSerializer):
-    
+    reviews = ReviewSerializer(many=True, read_only=True)
+
     class Meta:
         model = WatchList
         fields = "__all__"

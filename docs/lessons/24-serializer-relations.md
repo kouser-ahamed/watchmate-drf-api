@@ -148,4 +148,4 @@ From `name='watchlist_details'` in `watchlist_app/api/urls.py`.
 
 ---
 
-[Previous: Lesson 23](23-nested-serializers.md) | [All lessons](../README.md)
+[Previous: Lesson 23](23-nested-serializers.md) | [All lessons](../README.md) | [Next: Lesson 25](25-review-model-and-serializer.md)

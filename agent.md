@@ -606,9 +606,123 @@ class StreamPlatformSerializer(serializers.ModelSerializer):
 
 ---
 
+## 21. Review model and field validators
+
+**Key idea:** a `Review` model connects to `WatchList` with a `ForeignKey`, enforces a 1–5 rating with Django's built-in validators, and nests inside `WatchListSerializer`.
+
+```python
+from django.core.validators import MinValueValidator, MaxValueValidator
+
+class Review(models.Model):
+    rating = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    watchlist = models.ForeignKey(WatchList, on_delete=models.CASCADE, related_name='reviews')
+    description = models.CharField(max_length=200, null=True)
+    active = models.BooleanField(default=True)
+    created = models.DateField(auto_now_add=True)
+    updated = models.DateField(auto_now=True)
+
+    def __str__(self):
+        return str(self.rating) + " | " + self.watchlist.title
+```
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `TypeError: Field.__init__() got an unexpected keyword argument 'Auto_now_add'` | Capital `A` in `Auto_now_add` | Use lowercase `auto_now_add=True` |
+| `TypeError: __str__ returned non-string (type int)` | Returning `self.rating` directly | Convert to string with `str(self.rating)` |
+
+**Remember:**
+- `MinValueValidator(1)` and `MaxValueValidator(5)` restrict the rating to 1–5.
+- `auto_now_add=True` sets the date once on creation; `auto_now=True` updates it on every `.save()`.
+- `null=True` lets `description` be `NULL` in the database.
+- A 1-item tuple in Python needs a trailing comma: `exclude = ('watchlist',)`.
+
+---
+
+## 22. Generic views and mixins
+
+**Key idea:** `GenericAPIView` + mixins replace manual `objects.all()` and `serializer.is_valid()` boilerplate with reusable `self.list(...)` and `self.create(...)` methods.
+
+```python
+from rest_framework import generics, mixins
+
+class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+
+
+class ReviewDetail(mixins.RetrieveModelMixin, generics.GenericAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.retrieve(request, *args, **kwargs)
+```
+
+For nested URLs like `list/<int:pk>/reviews/`, override `get_queryset()` and `perform_create()` instead of using a static `queryset`:
+
+```python
+class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+    serializer_class = ReviewSerializer
+
+    def get_queryset(self):
+        pk = self.kwargs['pk']
+        return Review.objects.filter(watchlist=pk)
+
+    def perform_create(self, serializer):
+        pk = self.kwargs.get('pk')
+        watchlist = WatchList.objects.get(pk=pk)
+        serializer.save(watchlist=watchlist)
+```
+
+Concrete generic views combine `GenericAPIView` and the mixins into a single class, so you don't even have to write `get()`, `post()`, `put()`, or `delete()`:
+
+```python
+class ReviewList(generics.ListCreateAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+class ReviewDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+```
+
+You can also split `ListCreateAPIView` into `CreateAPIView` and `ListAPIView`, and scope `ReviewDetail` to a parent `WatchList` using a second URL parameter name (`watchlist_pk`):
+
+```python
+# urls.py
+path('list/<int:pk>/reviews-create/', ReviewCreate.as_view(), name='review-create'),
+path('list/<int:pk>/reviews/', ReviewList.as_view(), name='reviews-list'),
+path('list/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
+```
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `PatternError: redefinition of group name 'pk'` | Using `<int:pk>` twice in one URL pattern (e.g. `list/<int:pk>/reviews/<int:pk>/`) | Rename the parent parameter to `<int:watchlist_pk>` |
+| `AttributeError: module 'rest_framework.generics' has no attribute 'RetrieveModelMixin'` | Imported/referenced `RetrieveModelMixin` from `generics` | Use `mixins.RetrieveModelMixin` |
+| `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Either use `fields = "__all__"` or attach `watchlist` in `perform_create()` |
+| `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/list/<pk>/reviews/` or `/watch/reviews/<pk>/` |
+
+**Remember:**
+- `ListModelMixin` gives `self.list()`, `CreateModelMixin` gives `self.create()`, and `RetrieveModelMixin` gives `self.retrieve()` (including automatic `404` when `pk` does not exist).
+- `get_queryset(self)` filters dynamically per request using `self.kwargs['pk']`.
+- `perform_create(self, serializer)` lets you pass extra fields (like `watchlist=watchlist`) to `serializer.save()`.
+- `GenericAPIView` reads `queryset` (or `get_queryset()`) and `serializer_class`.
+- Put `GenericAPIView` after the mixins in the base class list.
+
+---
+
 ## Next topics in the course
 
-- Generic views and mixins
 - ViewSets and routers
 - Authentication: Basic, Token, JWT
 - Permissions
