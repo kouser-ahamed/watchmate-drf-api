@@ -14,6 +14,20 @@ class WatchListSerializer(serializers.ModelSerializer):
 class StreamPlatformSerializer(serializers.ModelSerializer):
     watchlist = WatchListSerializer(many=True, read_only=True)
     
+    # Serializer relation
+    # watchlist = serializers.StringRelatedField(many=True)
+    
+    
+    # primary key relation
+    #watchlist = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+    
+    
+    # hyperlinked relation
+    #watchlist = serializers.HyperlinkedRelatedField(many=True, read_only=True, view_name='watchlist_details')
+    
+    
+    
+    
     class Meta:
         model = StreamPlatform
         fields = "__all__"

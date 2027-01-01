@@ -166,4 +166,4 @@ Because one `StreamPlatform` can have many `WatchList` items, so `platform.watch
 
 ---
 
-[Previous: Lesson 22](22-revision-notes-and-agent-rules.md) | [All lessons](../README.md)
+[Previous: Lesson 22](22-revision-notes-and-agent-rules.md) | [All lessons](../README.md) | [Next: Lesson 24](24-serializer-relations.md)

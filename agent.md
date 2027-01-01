@@ -575,6 +575,37 @@ class StreamPlatformSerializer(serializers.ModelSerializer):
 
 ---
 
+## 20. Serializer relations
+
+**Key idea:** instead of nesting the entire related object, DRF relation fields let you show only a string, an ID, or a link for each related item.
+
+```python
+class StreamPlatformSerializer(serializers.ModelSerializer):
+    watchlist = WatchListSerializer(many=True, read_only=True)
+    # watchlist = serializers.StringRelatedField(many=True)
+    # watchlist = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+    # watchlist = serializers.HyperlinkedRelatedField(many=True, read_only=True, view_name='watchlist_details')
+```
+
+| Field | Output for each item | Extra requirement |
+|-------|----------------------|-------------------|
+| `StringRelatedField` | `__str__` text (e.g. `"Dark"`) | Read-only |
+| `PrimaryKeyRelatedField` | Primary key ID (e.g. `1`) | `read_only=True` or `queryset=...` |
+| `HyperlinkedRelatedField` | Full detail URL (e.g. `http://.../watch/list/1/`) | `view_name` + `context={'request': request}` in the view |
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `ImproperlyConfigured: Could not resolve URL for hyperlinked relationship` | Wrong `view_name` (for example `'movie-detail'`) | Match the `name=` in `urls.py` (`'watchlist_details'`) |
+| `AssertionError: HyperlinkedRelatedField requires the request in the serializer context` | Missing `context={'request': request}` in the view | Pass `context={'request': request}` to the serializer |
+
+**Remember:**
+- Pass `many=True` when the relation is one-to-many.
+- `HyperlinkedRelatedField` needs `context={'request': request}` in every view that serializes it, so DRF can build the full URL.
+
+---
+
 ## Next topics in the course
 
 - Generic views and mixins
