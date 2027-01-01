@@ -606,6 +606,40 @@ class StreamPlatformSerializer(serializers.ModelSerializer):
 
 ---
 
+## 21. Review model and field validators
+
+**Key idea:** a `Review` model connects to `WatchList` with a `ForeignKey`, enforces a 1–5 rating with Django's built-in validators, and nests inside `WatchListSerializer`.
+
+```python
+from django.core.validators import MinValueValidator, MaxValueValidator
+
+class Review(models.Model):
+    rating = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    watchlist = models.ForeignKey(WatchList, on_delete=models.CASCADE, related_name='reviews')
+    description = models.CharField(max_length=200, null=True)
+    active = models.BooleanField(default=True)
+    created = models.DateField(auto_now_add=True)
+    updated = models.DateField(auto_now=True)
+
+    def __str__(self):
+        return str(self.rating) + " | " + self.watchlist.title
+```
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `TypeError: Field.__init__() got an unexpected keyword argument 'Auto_now_add'` | Capital `A` in `Auto_now_add` | Use lowercase `auto_now_add=True` |
+| `TypeError: __str__ returned non-string (type int)` | Returning `self.rating` directly | Convert to string with `str(self.rating)` |
+
+**Remember:**
+- `MinValueValidator(1)` and `MaxValueValidator(5)` restrict the rating to 1–5.
+- `auto_now_add=True` sets the date once on creation; `auto_now=True` updates it on every `.save()`.
+- `null=True` lets `description` be `NULL` in the database.
+- A 1-item tuple in Python needs a trailing comma: `exclude = ('watchlist',)`.
+
+---
+
 ## Next topics in the course
 
 - Generic views and mixins

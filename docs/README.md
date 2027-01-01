@@ -31,7 +31,8 @@ For short notes by topic, see [agent.md](../agent.md). To set up the project on 
 | 21 | [Reverse access with related_name](lessons/21-related-name-on-foreign-key.md) | `9edcf5d` | 2026-12-23 |
 | 22 | [Revision notes and rules for AI agents](lessons/22-revision-notes-and-agent-rules.md) | `4fed4c2` | 2026-12-23 |
 | 23 | [Nested serializers and watchlist detail URL](lessons/23-nested-serializers.md) | `7a21d40` | 2027-01-01 |
-| 24 | [Serializer relations](lessons/24-serializer-relations.md) | see git log | 2027-01-01 |
+| 24 | [Serializer relations](lessons/24-serializer-relations.md) | `b4436f7` | 2027-01-01 |
+| 25 | [Review model, migration, and nested ReviewSerializer](lessons/25-review-model-and-serializer.md) | see git log | 2027-01-01 |
 
 Merge commits (pull requests) have no lesson, because they only bring finished work from `dev` into `main`.
 
