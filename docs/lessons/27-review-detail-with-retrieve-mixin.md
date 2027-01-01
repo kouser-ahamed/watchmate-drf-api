@@ -119,4 +119,4 @@ In `rest_framework.mixins` (`mixins.RetrieveModelMixin`), not `rest_framework.ge
 
 ---
 
-[Previous: Lesson 26](26-review-list-with-generics-and-mixins.md) | [All lessons](../README.md)
+[Previous: Lesson 26](26-review-list-with-generics-and-mixins.md) | [All lessons](../README.md) | [Next: Lesson 28](28-nested-watchlist-reviews.md)

@@ -23,10 +23,17 @@ class ReviewDetail(mixins.RetrieveModelMixin, generics.GenericAPIView):
 
 
 class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
-    queryset = Review.objects.all()
     serializer_class = ReviewSerializer
-    
-    
+
+    def get_queryset(self):
+        pk = self.kwargs['pk']
+        return Review.objects.filter(watchlist=pk)
+
+    def perform_create(self, serializer):
+        pk = self.kwargs.get('pk')
+        watchlist = WatchList.objects.get(pk=pk)
+        serializer.save(watchlist=watchlist)
+
     def get(self, request, *args, **kwargs):
         return self.list(request, *args, **kwargs)
     

@@ -666,17 +666,35 @@ class ReviewDetail(mixins.RetrieveModelMixin, generics.GenericAPIView):
         return self.retrieve(request, *args, **kwargs)
 ```
 
+For nested URLs like `list/<int:pk>/reviews/`, override `get_queryset()` and `perform_create()` instead of using a static `queryset`:
+
+```python
+class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+    serializer_class = ReviewSerializer
+
+    def get_queryset(self):
+        pk = self.kwargs['pk']
+        return Review.objects.filter(watchlist=pk)
+
+    def perform_create(self, serializer):
+        pk = self.kwargs.get('pk')
+        watchlist = WatchList.objects.get(pk=pk)
+        serializer.save(watchlist=watchlist)
+```
+
 **Common errors:**
 
 | Error | Cause | Fix |
 |-------|-------|-----|
 | `AttributeError: module 'rest_framework.generics' has no attribute 'RetrieveModelMixin'` | Imported/referenced `RetrieveModelMixin` from `generics` | Use `mixins.RetrieveModelMixin` |
-| `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Use `fields = "__all__"` when creating via `/watch/reviews/` |
-| `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/reviews/` |
+| `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Either use `fields = "__all__"` or attach `watchlist` in `perform_create()` |
+| `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/list/<pk>/reviews/` or `/watch/reviews/<pk>/` |
 
 **Remember:**
 - `ListModelMixin` gives `self.list()`, `CreateModelMixin` gives `self.create()`, and `RetrieveModelMixin` gives `self.retrieve()` (including automatic `404` when `pk` does not exist).
-- `GenericAPIView` reads `queryset` and `serializer_class` from the class attributes.
+- `get_queryset(self)` filters dynamically per request using `self.kwargs['pk']`.
+- `perform_create(self, serializer)` lets you pass extra fields (like `watchlist=watchlist`) to `serializer.save()`.
+- `GenericAPIView` reads `queryset` (or `get_queryset()`) and `serializer_class`.
 - Put `GenericAPIView` after the mixins in the base class list.
 
 ---

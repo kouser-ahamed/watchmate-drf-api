@@ -17,8 +17,9 @@ urlpatterns = [
     
     
     
-    path('reviews/', ReviewList.as_view(), name='reviews-list'),
+    path('list/<int:pk>/reviews/', ReviewList.as_view(), name='reviews-list'),
     path('reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
+
 ]
 
 
