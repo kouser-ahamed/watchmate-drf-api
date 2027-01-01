@@ -124,4 +124,4 @@ Because Python regular expressions do not allow two capture groups with the same
 
 ---
 
-[Previous: Lesson 29](29-concrete-generic-views.md) | [All lessons](../README.md)
+[Previous: Lesson 29](29-concrete-generic-views.md) | [All lessons](../README.md) | [Next: Lesson 31](31-resource-based-api-urls.md)

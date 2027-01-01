@@ -3,5 +3,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('watch/', include('watchlist_app.api.urls')),
+    path('api/', include('watchlist_app.api.urls')),
 ]

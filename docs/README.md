@@ -37,7 +37,8 @@ For short notes by topic, see [agent.md](../agent.md). To set up the project on 
 | 27 | [Review detail with RetrieveModelMixin](lessons/27-review-detail-with-retrieve-mixin.md) | `eeeab01` | 2027-01-01 |
 | 28 | [Nested WatchList reviews with get_queryset and perform_create](lessons/28-nested-watchlist-reviews.md) | `e34a380` | 2027-01-01 |
 | 29 | [Concrete generic views (ListCreateAPIView and RetrieveUpdateDestroyAPIView)](lessons/29-concrete-generic-views.md) | `cf5eeff` | 2027-01-01 |
-| 30 | [Separate ReviewCreate, ReviewList, and nested ReviewDetail](lessons/30-separate-review-create-list-and-nested-detail.md) | see git log | 2027-01-01 |
+| 30 | [Separate ReviewCreate, ReviewList, and nested ReviewDetail](lessons/30-separate-review-create-list-and-nested-detail.md) | `aeb60cb` | 2027-01-01 |
+| 31 | [Resource-based API URLs under api/](lessons/31-resource-based-api-urls.md) | see git log | 2027-01-02 |
 
 Merge commits (pull requests) have no lesson, because they only bring finished work from `dev` into `main`.
 

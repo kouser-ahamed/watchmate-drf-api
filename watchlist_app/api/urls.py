@@ -10,17 +10,13 @@ from watchlist_app.api.views import ReviewDetail, ReviewList, StreamPlatformAV, 
 # ]
 
 urlpatterns = [
-    path('list/', WatchListAV.as_view(), name='watchlist_list'),
-    path('list/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
-    path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms'),
-    path('stream-platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream_platform_details'),
-    
-    
-    
-    path('list/<int:pk>/reviews-create/', ReviewCreate.as_view(), name='review-create'),
-    path('list/<int:pk>/reviews/', ReviewList.as_view(), name='reviews-list'),
-    path('list/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
-
+    path('watchlist/', WatchListAV.as_view(), name='watchlist-list'),
+    path('watchlist/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist-detail'),
+    path('platforms/', StreamPlatformAV.as_view(), name='stream-list'),
+    path('platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream-detail'),
+    path('watchlist/<int:pk>/review-create/', ReviewCreate.as_view(), name='review-create'),
+    path('watchlist/<int:pk>/reviews/', ReviewList.as_view(), name='review-list'),
+    path('watchlist/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
 ]
 
 

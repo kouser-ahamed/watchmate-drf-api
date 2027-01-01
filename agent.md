@@ -493,28 +493,35 @@ Each model gets a list view and a detail view.
 
 ```python
 # watchmate/urls.py
-path('watch/', include('watchlist_app.api.urls')),
+path('api/', include('watchlist_app.api.urls')),
 ```
 
 ```python
 # watchlist_app/api/urls.py
 urlpatterns = [
-    path('list/', WatchListAV.as_view(), name='watchlist_list'),
-    path('list/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
-    path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms'),
-    path('stream-platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream_platform_details'),
+    path('watchlist/', WatchListAV.as_view(), name='watchlist-list'),
+    path('watchlist/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist-detail'),
+    path('platforms/', StreamPlatformAV.as_view(), name='stream-list'),
+    path('platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream-detail'),
+    path('watchlist/<int:pk>/review-create/', ReviewCreate.as_view(), name='review-create'),
+    path('watchlist/<int:pk>/reviews/', ReviewList.as_view(), name='review-list'),
+    path('watchlist/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
 ]
 ```
 
 | URL | View | Methods |
 |-----|------|---------|
-| `/watch/list/` | `WatchListAV` | GET, POST |
-| `/watch/list/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
-| `/watch/stream-platforms/` | `StreamPlatformAV` | GET, POST |
-| `/watch/stream-platforms/<id>/` | `StreamPlatformDetailAV` | GET, PUT, DELETE |
+| `/api/watchlist/` | `WatchListAV` | GET, POST |
+| `/api/watchlist/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
+| `/api/platforms/` | `StreamPlatformAV` | GET, POST |
+| `/api/platforms/<id>/` | `StreamPlatformDetailAV` | GET, PUT, DELETE |
+| `/api/watchlist/<id>/review-create/` | `ReviewCreate` | POST |
+| `/api/watchlist/<id>/reviews/` | `ReviewList` | GET |
+| `/api/watchlist/<watchlist_id>/reviews/<id>/` | `ReviewDetail` | GET, PUT, PATCH, DELETE |
 
 **Remember:**
-- `name=` in each `path` must be unique.
+- `name=` in each `path` must be unique, and using a consistent style (such as `resource-action` with hyphens) keeps URL names predictable.
+- Use resource nouns (`watchlist/`, `platforms/`) instead of generic words like `list/`, so every endpoint clearly states what resource it returns.
 
 ---
 
