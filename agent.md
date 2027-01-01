@@ -694,10 +694,20 @@ class ReviewDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = ReviewSerializer
 ```
 
+You can also split `ListCreateAPIView` into `CreateAPIView` and `ListAPIView`, and scope `ReviewDetail` to a parent `WatchList` using a second URL parameter name (`watchlist_pk`):
+
+```python
+# urls.py
+path('list/<int:pk>/reviews-create/', ReviewCreate.as_view(), name='review-create'),
+path('list/<int:pk>/reviews/', ReviewList.as_view(), name='reviews-list'),
+path('list/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
+```
+
 **Common errors:**
 
 | Error | Cause | Fix |
 |-------|-------|-----|
+| `PatternError: redefinition of group name 'pk'` | Using `<int:pk>` twice in one URL pattern (e.g. `list/<int:pk>/reviews/<int:pk>/`) | Rename the parent parameter to `<int:watchlist_pk>` |
 | `AttributeError: module 'rest_framework.generics' has no attribute 'RetrieveModelMixin'` | Imported/referenced `RetrieveModelMixin` from `generics` | Use `mixins.RetrieveModelMixin` |
 | `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Either use `fields = "__all__"` or attach `watchlist` in `perform_create()` |
 | `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/list/<pk>/reviews/` or `/watch/reviews/<pk>/` |

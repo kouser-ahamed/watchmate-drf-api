@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from django.urls import path, include
 # from watchlist_app.api.views import movie_details, movie_list
-from watchlist_app.api.views import ReviewDetail, ReviewList, StreamPlatformAV, StreamPlatformDetailAV, WatchListAV, WatchListDetailAV
+from watchlist_app.api.views import ReviewDetail, ReviewList, StreamPlatformAV, StreamPlatformDetailAV, WatchListAV, WatchListDetailAV, ReviewCreate
 
 # urlpatterns = [
 #     path('list/', movie_list, name='movie_list'),
@@ -17,8 +17,9 @@ urlpatterns = [
     
     
     
+    path('list/<int:pk>/reviews-create/', ReviewCreate.as_view(), name='review-create'),
     path('list/<int:pk>/reviews/', ReviewList.as_view(), name='reviews-list'),
-    path('reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
+    path('list/<int:watchlist_pk>/reviews/<int:pk>/', ReviewDetail.as_view(), name='review-detail'),
 
 ]
 

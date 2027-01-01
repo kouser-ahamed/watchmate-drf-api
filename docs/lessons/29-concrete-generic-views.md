@@ -85,4 +85,4 @@ Because `ListCreateAPIView` and `RetrieveUpdateDestroyAPIView` already define th
 
 ---
 
-[Previous: Lesson 28](28-nested-watchlist-reviews.md) | [All lessons](../README.md)
+[Previous: Lesson 28](28-nested-watchlist-reviews.md) | [All lessons](../README.md) | [Next: Lesson 30](30-separate-review-create-list-and-nested-detail.md)
