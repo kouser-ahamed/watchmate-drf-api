@@ -33,7 +33,8 @@ For short notes by topic, see [agent.md](../agent.md). To set up the project on 
 | 23 | [Nested serializers and watchlist detail URL](lessons/23-nested-serializers.md) | `7a21d40` | 2027-01-01 |
 | 24 | [Serializer relations](lessons/24-serializer-relations.md) | `b4436f7` | 2027-01-01 |
 | 25 | [Review model, migration, and nested ReviewSerializer](lessons/25-review-model-and-serializer.md) | `34d9009` | 2027-01-01 |
-| 26 | [Review list and create with mixins and GenericAPIView](lessons/26-review-list-with-generics-and-mixins.md) | see git log | 2027-01-01 |
+| 26 | [Review list and create with mixins and GenericAPIView](lessons/26-review-list-with-generics-and-mixins.md) | `2bec492` | 2027-01-01 |
+| 27 | [Review detail with RetrieveModelMixin](lessons/27-review-detail-with-retrieve-mixin.md) | see git log | 2027-01-01 |
 
 Merge commits (pull requests) have no lesson, because they only bring finished work from `dev` into `main`.
 

@@ -183,4 +183,4 @@ Because DRF ignored the `"watchlist"` field in the JSON body, so `watchlist_id` 
 
 ---
 
-[Previous: Lesson 25](25-review-model-and-serializer.md) | [All lessons](../README.md)
+[Previous: Lesson 25](25-review-model-and-serializer.md) | [All lessons](../README.md) | [Next: Lesson 27](27-review-detail-with-retrieve-mixin.md)

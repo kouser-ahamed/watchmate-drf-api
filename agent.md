@@ -656,17 +656,26 @@ class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.Generi
 
     def post(self, request, *args, **kwargs):
         return self.create(request, *args, **kwargs)
+
+
+class ReviewDetail(mixins.RetrieveModelMixin, generics.GenericAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.retrieve(request, *args, **kwargs)
 ```
 
 **Common errors:**
 
 | Error | Cause | Fix |
 |-------|-------|-----|
+| `AttributeError: module 'rest_framework.generics' has no attribute 'RetrieveModelMixin'` | Imported/referenced `RetrieveModelMixin` from `generics` | Use `mixins.RetrieveModelMixin` |
 | `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Use `fields = "__all__"` when creating via `/watch/reviews/` |
 | `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/reviews/` |
 
 **Remember:**
-- `ListModelMixin` gives `self.list()`, and `CreateModelMixin` gives `self.create()`.
+- `ListModelMixin` gives `self.list()`, `CreateModelMixin` gives `self.create()`, and `RetrieveModelMixin` gives `self.retrieve()` (including automatic `404` when `pk` does not exist).
 - `GenericAPIView` reads `queryset` and `serializer_class` from the class attributes.
 - Put `GenericAPIView` after the mixins in the base class list.
 
