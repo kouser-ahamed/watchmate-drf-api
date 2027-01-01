@@ -500,7 +500,7 @@ path('watch/', include('watchlist_app.api.urls')),
 # watchlist_app/api/urls.py
 urlpatterns = [
     path('list/', WatchListAV.as_view(), name='watchlist_list'),
-    path('<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
+    path('list/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
     path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms'),
     path('stream-platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream_platform_details'),
 ]
@@ -509,7 +509,7 @@ urlpatterns = [
 | URL | View | Methods |
 |-----|------|---------|
 | `/watch/list/` | `WatchListAV` | GET, POST |
-| `/watch/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
+| `/watch/list/<id>/` | `WatchListDetailAV` | GET, PUT, DELETE |
 | `/watch/stream-platforms/` | `StreamPlatformAV` | GET, POST |
 | `/watch/stream-platforms/<id>/` | `StreamPlatformDetailAV` | GET, PUT, DELETE |
 
@@ -547,9 +547,36 @@ git push -u origin main
 
 ---
 
+## 19. Nested serializers
+
+**Key idea:** a nested serializer puts one serializer inside another, so related objects appear directly in the JSON response instead of only their IDs.
+
+```python
+class WatchListSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = WatchList
+        fields = "__all__"
+
+
+class StreamPlatformSerializer(serializers.ModelSerializer):
+    watchlist = WatchListSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = StreamPlatform
+        fields = "__all__"
+```
+
+**Remember:**
+- The field name (`watchlist`) must match the `related_name` on the `ForeignKey` in `WatchList`.
+- `many=True` is required because one `StreamPlatform` has many `WatchList` items.
+- `read_only=True` includes the nested list in GET responses without requiring it when creating or updating a platform via POST or PUT.
+- Define `WatchListSerializer` above `StreamPlatformSerializer` in `serializers.py` so Python can reference it.
+
+---
+
 ## Next topics in the course
 
-- Nested serializers (show the platform's watchlist items inside the platform)
 - Generic views and mixins
 - ViewSets and routers
 - Authentication: Basic, Token, JWT

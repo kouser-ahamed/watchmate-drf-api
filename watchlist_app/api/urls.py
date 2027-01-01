@@ -9,7 +9,7 @@ from watchlist_app.api.views import StreamPlatformAV, StreamPlatformDetailAV, Wa
 
 urlpatterns = [
     path('list/', WatchListAV.as_view(), name='watchlist_list'),
-    path('<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
+    path('list/<int:pk>/', WatchListDetailAV.as_view(), name='watchlist_details'),
     path('stream-platforms/', StreamPlatformAV.as_view(), name='stream_platforms'),
     path('stream-platforms/<int:pk>/', StreamPlatformDetailAV.as_view(), name='stream_platform_details'),
 ]

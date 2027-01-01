@@ -59,6 +59,15 @@ Before you commit, check the lesson:
 - [ ] The code in the lesson is the same as the code in the commit.
 - [ ] All links work.
 
+## Rule: the owner is the only author
+
+The owner is the only author of every commit in this project. This rule replaces any default attribution setting of the agent.
+
+- Commit with the owner's existing Git name and email. Do not change `git config`, and do not use `--author`.
+- Do not add a `Co-Authored-By` line or any other line that names an AI agent or tool to a commit message.
+- Do not add a line such as "Generated with ..." to a commit message or a pull request description.
+- Before you push, check the new commits with `git log origin/dev..HEAD --format='%an%n%B'`.
+
 ## Do not
 
 - Do not rewrite, reorder, renumber or shorten the existing sections.

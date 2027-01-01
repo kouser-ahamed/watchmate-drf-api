@@ -102,4 +102,4 @@ It imports the content of that file.
 
 ---
 
-[Previous: Lesson 21](21-related-name-on-foreign-key.md) | [All lessons](../README.md)
+[Previous: Lesson 21](21-related-name-on-foreign-key.md) | [All lessons](../README.md) | [Next: Lesson 23](23-nested-serializers.md)
