@@ -640,9 +640,40 @@ class Review(models.Model):
 
 ---
 
+## 22. Generic views and mixins
+
+**Key idea:** `GenericAPIView` + mixins replace manual `objects.all()` and `serializer.is_valid()` boilerplate with reusable `self.list(...)` and `self.create(...)` methods.
+
+```python
+from rest_framework import generics, mixins
+
+class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+```
+
+**Common errors:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `IntegrityError: NOT NULL constraint failed: watchlist_app_review.watchlist_id` | `exclude = ('watchlist',)` in `ReviewSerializer` drops `watchlist` from `validated_data` | Use `fields = "__all__"` when creating via `/watch/reviews/` |
+| `404 Not Found` on `/watch/review` | Missing `s` and trailing `/` | Use `/watch/reviews/` |
+
+**Remember:**
+- `ListModelMixin` gives `self.list()`, and `CreateModelMixin` gives `self.create()`.
+- `GenericAPIView` reads `queryset` and `serializer_class` from the class attributes.
+- Put `GenericAPIView` after the mixins in the base class list.
+
+---
+
 ## Next topics in the course
 
-- Generic views and mixins
 - ViewSets and routers
 - Authentication: Basic, Token, JWT
 - Permissions

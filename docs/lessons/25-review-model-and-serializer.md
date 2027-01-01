@@ -184,4 +184,4 @@ Python keyword arguments are case-sensitive, so Django only recognizes lowercase
 
 ---
 
-[Previous: Lesson 24](24-serializer-relations.md) | [All lessons](../README.md)
+[Previous: Lesson 24](24-serializer-relations.md) | [All lessons](../README.md) | [Next: Lesson 26](26-review-list-with-generics-and-mixins.md)

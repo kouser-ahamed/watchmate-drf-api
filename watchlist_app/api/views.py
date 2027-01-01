@@ -1,10 +1,32 @@
+from asyncio import mixins
+
 from django.db.migrations import serializer
 from rest_framework import status
 # from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from watchlist_app.models import WatchList, StreamPlatform
-from watchlist_app.api.serializers import StreamPlatformSerializer, WatchListSerializer
+from rest_framework import generics
+from rest_framework import mixins
+
+
+from watchlist_app.models import WatchList, StreamPlatform, Review
+from watchlist_app.api.serializers import ReviewSerializer, StreamPlatformSerializer, WatchListSerializer
+
+
+
+
+class ReviewList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+    
+    
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+    
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+
+
 
 
 class StreamPlatformAV(APIView):

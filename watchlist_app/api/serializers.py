@@ -7,9 +7,9 @@ class ReviewSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = Review
-        exclude = ('watchlist',)
+        fields = "__all__"
         
-        # fields = "__all__"
+        # exclude = ('watchlist',)
         # fields = ['id', 'review_user', 'rating', 'description', 'active']
         # read_only_fields = ['review_user']
 
